@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Saved data is read and written only through `src/lib/storage.ts` (browser localStorage stores). Why: one place to change when the data moves to a backend.
+- Assistant output is simulated in `src/lib/ai.ts` with pure functions and no network calls. Why: the app is frontend-only with no AI API; tests in `src/test/ai.test.ts` cover the scheduling rules.
